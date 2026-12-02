@@ -301,7 +301,12 @@
       "slug": "25-json-playground-lite",
       "title": "JSON Playground Lite",
       "port": 3025,
-      "status": "pending"
+      "status": "done",
+      "tests": 79,
+      "buildOk": "true",
+      "screenshots": 2,
+      "summary": "Developer toolbox: JSON format/minify/sort, a structural diff that ignores whitespace and reports added/removed/changed paths, base64url JWT decoding that states plainly no signature was verified, CSV export that neutralises formula injection, and a JSON Schema subset that names its own limits.",
+      "updatedAt": "2026-12-02T21:32:40.185Z"
     },
     {
       "n": 26,

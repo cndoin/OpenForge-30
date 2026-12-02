@@ -1,0 +1,14 @@
+services:
+  25-json-playground-lite:
+    build: .
+    ports:
+      - "3025:3025"
+    volumes:
+      # the SQLite file lives on a volume so data survives 'docker compose down'
+      - 25-json-playground-lite-data:/data
+    environment:
+      - DATA_DIR=/data
+    restart: unless-stopped
+
+volumes:
+  25-json-playground-lite-data:

@@ -1,0 +1,49 @@
+feat(apps): 25-json-playground-lite
+
+A developer tool is judged on whether it tells the truth when the input is bad, so most
+of the 79 tests feed it broken input.
+
+THE ERROR LOCATOR. V8's JSON.parse gives a position for most errors but NOT for the
+"Unexpected token 'x', ..." family, which is exactly the form a typo produces:
+
+  JSON.parse('{"a":1,"b":oops}')
+  -> Unexpected token 'o', ..."a":1,"b":oops" is not valid JSON
+
+No offset, no line. On a 2000-line config file that is useless, and reporting line/column
+is the entire reason this tool exists. lib/json-locate.ts scans for the position when the
+engine declines to give one. It only runs after JSON.parse has already failed, so it is
+never a competing parser, and it reports "around line N" rather than claiming authority.
+Seven tests cover the cases, including a typo on line 12 of a long document.
+
+STRUCTURAL DIFF. A textual diff of two JSON documents reports every line as changed when
+only formatting differs, which makes it useless. The diff walks both values and reports
+added / removed / changed PATHS. Tests assert that whitespace and key ORDER are not
+differences, and that array item order IS a difference -- array order is data.
+
+JWT. Decoding is not verifying. The result always carries a warning and the UI repeats it
+in an amber banner, because a decoded payload that looks authoritative is how somebody
+concludes "it says admin, so I am admin". A token with no exp claim reports null, not
+false: "no expiry" is not "not expired", and conflating them is a security bug.
+
+CSV. Two traps. Escaping (comma, quote, newline, doubled inner quotes) and FORMULA
+INJECTION: Excel and Sheets EXECUTE a cell starting with = + - or @, and quoting does not
+stop it. Exporting user data to CSV must not produce a file that runs code on open, so
+those cells are prefixed to make them inert. Also: a row missing a key must not shift
+every later column, so the header is the union of all keys.
+
+SCHEMA. A subset -- type, enum, required, properties, items, length, numeric bounds,
+pattern -- and the response says so in a note. Claiming full JSON Schema support would be
+a lie.
+
+YAML. A subset, and unsupported features are REFUSED BY NAME (anchors, aliases, tags,
+block scalars, flow collections) rather than misread. Silently misreading an anchor is
+worse than saying "unsupported".
+
+Five failures on the first run, and they were not all the same kind:
+  - two real product bugs: the YAML marker regex was /^[&*!|>{[]/ whose character class
+    closed early at the "[", so "base: &anchor" was not detected at all; and the missing
+    error location described above.
+  - three wrong test expectations: a hand-counted byte length that was off by two, a CSV
+    cell that is quoted-with-doubled-quotes and so does not contain the raw substring, and
+    a history assertion that cannot hold once the endpoint's 20-row cap is reached.
+    Distinguishing "the product is wrong" from "the test is wrong" is the whole job.
