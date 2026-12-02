@@ -109,7 +109,12 @@
       "slug": "09-typeform-lite",
       "title": "Typeform Lite",
       "port": 3009,
-      "status": "pending"
+      "status": "done",
+      "tests": 21,
+      "buildOk": "true",
+      "screenshots": 2,
+      "summary": "Form builder and public forms: eight question types, required and type validation enforced server-side, a public submit endpoint that refuses unpublished forms, and a results view with per-question distributions and a raw response table.",
+      "updatedAt": "2026-12-02T20:03:34.085Z"
     },
     {
       "n": 10,

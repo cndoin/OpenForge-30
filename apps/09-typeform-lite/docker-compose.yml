@@ -1,0 +1,14 @@
+services:
+  09-typeform-lite:
+    build: .
+    ports:
+      - "3009:3009"
+    volumes:
+      # the SQLite file lives on a volume so data survives 'docker compose down'
+      - 09-typeform-lite-data:/data
+    environment:
+      - DATA_DIR=/data
+    restart: unless-stopped
+
+volumes:
+  09-typeform-lite-data:

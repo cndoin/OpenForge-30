@@ -25,7 +25,7 @@ the data is still there, and I have looked at a screenshot of it.
 | 06 | [Excalidraw Lite](apps/06-excalidraw-lite) | Miro | 14 | **done** |
 | 07 | [Airtable Lite](apps/07-airtable-lite) | Airtable | 20 | **done** |
 | 08 | [Calendly Lite](apps/08-calendly-lite) | Calendly | 18 | **done** |
-| 09 | Typeform Lite | Typeform | — | pending |
+| 09 | [Typeform Lite](apps/09-typeform-lite) | Typeform | 21 | **done** |
 | 10 | Bitwarden Lite | 1Password | — | pending |
 | 11 | Pastefy Lite | Pastebin | — | pending |
 | 12 | Dub Lite | Bitly | — | pending |
