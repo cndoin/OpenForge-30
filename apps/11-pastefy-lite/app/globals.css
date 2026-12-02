@@ -1,0 +1,25 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body {
+  background: #0b0d12;
+  color: #e6ebf5;
+}
+
+body {
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* A visible focus ring on every focusable thing, because a keyboard-first app
+   that cannot be seen with the keyboard is not keyboard-first. */
+:focus-visible {
+  outline: 2px solid #4f9dff;
+  outline-offset: 2px;
+}

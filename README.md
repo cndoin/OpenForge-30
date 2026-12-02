@@ -27,7 +27,7 @@ the data is still there, and I have looked at a screenshot of it.
 | 08 | [Calendly Lite](apps/08-calendly-lite) | Calendly | 18 | **done** |
 | 09 | [Typeform Lite](apps/09-typeform-lite) | Typeform | 21 | **done** |
 | 10 | [Bitwarden Lite](apps/10-bitwarden-lite) | 1Password | 17 | **done** |
-| 11 | Pastefy Lite | Pastebin | — | pending |
+| 11 | [Pastefy Lite](apps/11-pastefy-lite) | Pastebin | 19 | **done** |
 | 12 | Dub Lite | Bitly | — | pending |
 | 13 | Canny Lite | Canny | — | pending |
 | 14 | Statuspage Lite | Atlassian Statuspage | — | pending |

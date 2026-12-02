@@ -1,0 +1,14 @@
+services:
+  11-pastefy-lite:
+    build: .
+    ports:
+      - "3011:3011"
+    volumes:
+      # the SQLite file lives on a volume so data survives 'docker compose down'
+      - 11-pastefy-lite-data:/data
+    environment:
+      - DATA_DIR=/data
+    restart: unless-stopped
+
+volumes:
+  11-pastefy-lite-data:

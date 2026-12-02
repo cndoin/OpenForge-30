@@ -133,7 +133,12 @@
       "slug": "11-pastefy-lite",
       "title": "Pastefy Lite",
       "port": 3011,
-      "status": "pending"
+      "status": "done",
+      "tests": 19,
+      "buildOk": "true",
+      "screenshots": 2,
+      "summary": "Pastebin with public/unlisted/private visibility, password gates, time-based expiry, and burn-after-read that is enforced by a conditional delete so two simultaneous readers cannot both get the content. Includes a direct /p/<slug> link route.",
+      "updatedAt": "2026-12-02T20:11:06.465Z"
     },
     {
       "n": 12,
