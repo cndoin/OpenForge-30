@@ -121,7 +121,12 @@
       "slug": "10-bitwarden-lite",
       "title": "Bitwarden Lite",
       "port": 3010,
-      "status": "pending"
+      "status": "done",
+      "tests": 17,
+      "buildOk": "true",
+      "screenshots": 2,
+      "summary": "Password vault with genuine encryption: scrypt-derived key, AES-256-GCM with a fresh IV per write, secrets never in the database file, master password verified against a hashed verifier, masking and reveal in the UI.",
+      "updatedAt": "2026-12-02T20:07:21.247Z"
     },
     {
       "n": 11,

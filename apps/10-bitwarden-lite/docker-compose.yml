@@ -1,0 +1,14 @@
+services:
+  10-bitwarden-lite:
+    build: .
+    ports:
+      - "3010:3010"
+    volumes:
+      # the SQLite file lives on a volume so data survives 'docker compose down'
+      - 10-bitwarden-lite-data:/data
+    environment:
+      - DATA_DIR=/data
+    restart: unless-stopped
+
+volumes:
+  10-bitwarden-lite-data:
