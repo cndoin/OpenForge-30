@@ -140,7 +140,10 @@ export async function POST(req: Request) {
 export async function DELETE(req: Request) {
   try {
     const url = new URL(req.url);
-    const id = Number(url.searchParams.get("id"));
+    // A missing parameter is not id 0: Number(null) is 0 and Number.isInteger(0)
+    // is true, so the old form reported "not found" where it meant "no id given".
+    const rawId = url.searchParams.get("id");
+    const id = rawId === null || rawId.trim() === "" ? NaN : Number(rawId);
     if (!Number.isInteger(id)) return badRequest("id is required");
 
     const d = db();

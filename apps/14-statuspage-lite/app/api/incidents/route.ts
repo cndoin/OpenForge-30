@@ -86,7 +86,9 @@ export async function POST(req: Request) {
 export async function GET(req: Request) {
   try {
     const url = new URL(req.url);
-    const id = Number(url.searchParams.get("id"));
+    // see lib/params note: Number(null) is 0, which is a valid integer
+    const rawId = url.searchParams.get("id");
+    const id = rawId === null || rawId.trim() === "" ? NaN : Number(rawId);
 
     const d = db();
 
@@ -191,7 +193,8 @@ export async function PATCH(req: Request) {
 export async function DELETE(req: Request) {
   try {
     const url = new URL(req.url);
-    const id = Number(url.searchParams.get("id"));
+    const rawId = url.searchParams.get("id");
+    const id = rawId === null || rawId.trim() === "" ? NaN : Number(rawId);
     if (!Number.isInteger(id)) return badRequest("incident id is required");
 
     const d = db();

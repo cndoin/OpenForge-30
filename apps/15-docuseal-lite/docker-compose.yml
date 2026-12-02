@@ -1,0 +1,14 @@
+services:
+  15-docuseal-lite:
+    build: .
+    ports:
+      - "3015:3015"
+    volumes:
+      # the SQLite file lives on a volume so data survives 'docker compose down'
+      - 15-docuseal-lite-data:/data
+    environment:
+      - DATA_DIR=/data
+    restart: unless-stopped
+
+volumes:
+  15-docuseal-lite-data:

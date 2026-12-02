@@ -220,7 +220,10 @@ export async function PATCH(req: Request) {
 export async function DELETE(req: Request) {
   try {
     const url = new URL(req.url);
-    const id = Number(url.searchParams.get("id"));
+    // Number(null) is 0 and Number.isInteger(0) is true, so a missing id used to
+    // be reported as "component not found" rather than "component id is required".
+    const rawId = url.searchParams.get("id");
+    const id = rawId === null || rawId.trim() === "" ? NaN : Number(rawId);
     if (!Number.isInteger(id)) return badRequest("component id is required");
 
     const d = db();

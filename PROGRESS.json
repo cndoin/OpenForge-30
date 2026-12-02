@@ -181,7 +181,12 @@
       "slug": "15-docuseal-lite",
       "title": "DocuSeal Lite",
       "port": 3015,
-      "status": "pending"
+      "status": "done",
+      "tests": 19,
+      "buildOk": "true",
+      "screenshots": 2,
+      "summary": "E-signature tool: templates with typed fields, envelopes that copy the template's fields at creation so later template edits cannot change what was signed, role-scoped signing, and completion derived from the fields rather than stored by hand.",
+      "updatedAt": "2026-12-02T20:32:56.498Z"
     },
     {
       "n": 16,
