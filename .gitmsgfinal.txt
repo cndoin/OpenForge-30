@@ -1,0 +1,49 @@
+docs: final pass — 30/30 verified, README regenerated from data
+
+All thirty apps are built, tested, screenshot-checked and pushed.
+
+WHAT WAS VERIFIED, AND HOW
+
+scripts/verify-all-builds.mjs re-runs `npm run build` in every app from the CURRENT tree
+and exits non-zero if any does not report "Compiled successfully" or is missing its
+Dockerfile, compose file, test suite or the serverExternalPackages setting. Thirty
+individual build claims made over several days are not the same thing as one claim about
+the repository as it stands now, and the difference is exactly where rot hides.
+
+Result: 30/30 clean, 332 seconds total, exit code 0.
+
+scripts/lint-params.mjs scans all 93 route files for `Number(searchParams.get(...))`,
+which returns 0 rather than NaN for a missing parameter. Clean.
+
+60 screenshots on disk, all reviewed by eye.
+
+THE README IS NOW GENERATED, NOT HAND-EDITED
+
+The progress table had drifted badly: sixteen rows still said "pending" for apps that were
+built and pushed, because it was edited by hand once per app. It is now produced from
+PROGRESS.json by a script, so it cannot drift again. Doing that surfaced two real data
+problems: `buildOk` was a boolean for one app and the STRING "true" for twenty-nine, and
+`replaces` was missing entirely -- which is why the first regeneration printed "undefined"
+in that column rather than a company name. Both fixed in the data, not papered over in the
+template.
+
+Totals now stated in one place: 30 apps, 745 end-to-end tests, 30 verified builds, 60
+screenshots.
+
+NEW SECTION: WHAT ACTUALLY WENT WRONG
+
+Feature lists age badly; failure modes do not. Written down so the next person (or the next
+version of me) does not repeat them:
+
+  - Number(null) === 0 shipped FIVE separate times before a linter caught it, and then the
+    linter found two more bugs in apps already marked done.
+  - Floats in money, schedules and SRS state: integer cents, integer ease percentages.
+  - Percentages that do not sum to 100, fixed by largest-remainder apportionment.
+  - A partial UNIQUE index on the wrong column (per-project instead of global).
+  - SSRF treated as a feature in the two apps that fetch user URLs.
+  - Tests that pass for the wrong reason, and the discipline of telling "the product is
+    broken" apart from "my assertion is broken".
+  - Escaping is not deleting: three times I expected hostile markup to vanish when the
+    correct behaviour is that it survives as inert text.
+
+That is the honest record. The table says thirty; the notes say what thirty cost.

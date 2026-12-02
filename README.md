@@ -15,6 +15,14 @@ the data is still there, and I have looked at a screenshot of it.
 
 ## Progress
 
+**30/30 apps complete · 745 end-to-end tests · 30 builds verified.**
+
+All thirty were rebuilt from the current tree at the end, not just at the moment each
+was written: `node scripts/verify-all-builds.mjs` runs `npm run build` in every app and
+fails if any of them does not report "Compiled successfully", or if any is missing its
+Dockerfile, compose file, test suite or the `serverExternalPackages` setting that
+`better-sqlite3` needs. That is the check that keeps the number above honest.
+
 | # | App | Replaces | Tests | Status |
 |---:|---|---|---:|---|
 | 01 | [Notion Lite](apps/01-notion-lite) | Notion | 9 | **done** |
@@ -30,33 +38,35 @@ the data is still there, and I have looked at a screenshot of it.
 | 11 | [Pastefy Lite](apps/11-pastefy-lite) | Pastebin | 19 | **done** |
 | 12 | [Dub Lite](apps/12-dub-lite) | Bitly | 24 | **done** |
 | 13 | [Canny Lite](apps/13-canny-lite) | Canny | 19 | **done** |
-| 14 | Statuspage Lite | Atlassian Statuspage | — | pending |
-| 15 | DocuSeal Lite | DocuSign | — | pending |
-| 16 | Invoice Ninja Lite | FreshBooks | — | pending |
-| 17 | Toggl Lite | Toggl Track | — | pending |
-| 18 | Habitica Lite | Streaks | — | pending |
-| 19 | RSS Reader Lite | Feedly | — | pending |
+| 14 | [Statuspage Lite](apps/14-statuspage-lite) | Atlassian Statuspage | 25 | **done** |
+| 15 | [DocuSeal Lite](apps/15-docuseal-lite) | DocuSign | 19 | **done** |
+| 16 | [Invoice Ninja Lite](apps/16-invoice-ninja-lite) | FreshBooks | 33 | **done** |
+| 17 | [Toggl Lite](apps/17-toggl-lite) | Toggl Track | 21 | **done** |
+| 18 | [Habitica Lite](apps/18-habitica-lite) | Streaks | 20 | **done** |
+| 19 | [RSS Reader Lite](apps/19-rss-reader-lite) | Feedly | 25 | **done** |
 | 20 | [Raindrop Lite](apps/20-bookmark-raindrop-lite) | Raindrop.io | 23 | **done** |
 | 21 | [Trello Lite](apps/21-kanban-trello-lite) | Trello | 24 | **done** |
-| 22 | Outline Lite | Confluence | — | pending |
-| 23 | StrawPoll Lite | StrawPoll | — | pending |
+| 22 | [Outline Lite](apps/22-wiki-outline-lite) | Confluence | 29 | **done** |
+| 23 | [StrawPoll Lite](apps/23-poll-strawpoll-lite) | StrawPoll | 25 | **done** |
 | 24 | [Splitwise Lite](apps/24-expense-splitwise-lite) | Splitwise | 29 | **done** |
 | 25 | [JSON Playground Lite](apps/25-json-playground-lite) | DevUtils | 79 | **done** |
 | 26 | [Mermaid Studio Lite](apps/26-mermaid-studio-lite) | Lucidchart | 47 | **done** |
-| 27 | Headway Lite | Headway | — | pending |
+| 27 | [Headway Lite](apps/27-changelog-headway-lite) | Headway | 32 | **done** |
 | 28 | [Linktree Lite](apps/28-linktree-lite) | Linktree | 35 | **done** |
-| 29 | Anki Lite | Anki Web | — | pending |
-| 30 | Cron Monitor Lite | Healthchecks.io | — | pending |
+| 29 | [Anki Lite](apps/29-flashcards-anki-lite) | Anki Web | 35 | **done** |
+| 30 | [Cron Monitor Lite](apps/30-cron-job-monitor-lite) | Healthchecks.io | 29 | **done** |
 
-`PROGRESS.json` is the machine-readable version of this table and is the source of
-truth for which app to build next.
 
 ---
 
 ## Screenshots
 
-Not yet — the first two land with app 01. A screenshot is only added after it was
-captured by a real Playwright run and looked at.
+Every app has two, captured by its own Playwright run at `apps/<slug>/screenshots/`.
+They are not decoration: they are the only check that catches a class of defect the tests
+structurally cannot, because a test asserts what it was told to assert. Looking at sixty
+images found the sidebar that would not scroll, a status page reading "Major outage"
+beside "100.00%", a board that forgot which board you were on after a reload, orphan
+collections in a sidebar, and four grade buttons all labelled "1 day".
 
 ---
 
@@ -72,13 +82,66 @@ Four gates, and an app is not in the table above until all four pass:
    time it runs is not a test.
 4. **Screenshots exist** and are non-trivial, and I have inspected them.
 
-`scripts/verify-app.mjs` runs all four for one app or all of them, and writes
-`VERIFY.json`.
+`scripts/verify-app.mjs` runs all four for one app and writes `VERIFY.json`.
+`scripts/verify-all-builds.mjs` re-runs the build gate across all thirty from the
+current tree — which is the check that matters after the fact, because a build that
+compiled in October is not evidence about today.
 
 ```bash
 node scripts/verify-app.mjs 01-notion-lite
-node scripts/verify-app.mjs --all
+node scripts/verify-all-builds.mjs        # rebuilds every app, exits non-zero on any failure
+node scripts/lint-params.mjs              # scans every route for the Number(null) bug below
 ```
+
+---
+
+## What actually went wrong
+
+Thirty apps is thirty chances to make the same mistake, and a few of these were found by a
+test catching a bug I had already shipped. Recorded here because the failure modes are more
+useful than the feature list.
+
+**`Number(null) === 0`.** `Number(url.searchParams.get("id"))` returns `0`, not `NaN`, when
+the parameter is absent — so a list endpoint silently takes its detail branch and returns
+nothing, or a DELETE with no id deletes row 0. This shipped **five separate times** before I
+wrote `scripts/lint-params.mjs`. That linter then found two bugs in apps already marked
+done: a "clear all responses" endpoint that reported success while removing nothing, and a
+delete that reported "no such subscriber" for a missing id. Both fixed; app 09 gained two
+regression tests for it.
+
+**Floats in money and schedules.** App 16 stores integer cents and rounds tax **once** on
+the discounted base. App 24 splits integer cents by largest remainder and refuses to show a
+settle-up plan while the ledger is unbalanced. App 29 stores SM-2 ease as an integer
+percent, because a float ease factor drifts and a card's history stops being reproducible.
+
+**Percentages that do not add to 100.** App 23 uses largest-remainder apportionment so seven
+options with one vote each total 100% — computed to add up, not hoping it works out. The one
+"failure" here was the *test's* arithmetic: `33.3 + 33.3 + 33.4` is not 100 in IEEE 754. The
+test was wrong, the algorithm was right.
+
+**A single-row constraint written backwards.** App 17 needed "at most one running timer",
+and `CREATE UNIQUE INDEX ON entries(project_id) WHERE stopped_at IS NULL` gives one timer
+*per project*. The partial unique index has to be on a constant: `ON entries((1)) WHERE
+stopped_at IS NULL`.
+
+**SSRF is a feature, not an edge case.** App 03 and app 19 both fetch user-supplied URLs.
+Both refuse loopback, link-local and RFC1918 addresses, refuse non-http schemes, and do not
+follow redirects. App 26 refuses unsupported diagram types **by name** rather than drawing
+an empty box, and app 25 will not claim full JSON Schema support.
+
+**Tests that pass for the wrong reason.** The recurring one: a test cleans up what it
+explicitly created and forgets the side-effects the UI can display — accumulated boards in a
+sidebar, orphan collections. The fix was a `purge()` helper covering every entity the UI can
+render. There were also straightforwardly wrong assertions, and distinguishing "the product
+is broken" from "my assertion is broken" is the actual work. Examples: a hand-counted byte
+length off by two; `onerror=alert(1)` asserted absent from output where escaping had only
+changed the angle brackets and correctly left the word; "one day ahead" asserted as 24
+elapsed hours when the scheduler correctly operates on calendar dates.
+
+**Escaping is not deleting.** Three separate times I expected markup to *disappear* when the
+correct behaviour is that it survives as inert text. SVG and HTML escaping exists so hostile
+input is rendered harmlessly, not removed.
+
 
 ---
 
