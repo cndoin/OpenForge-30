@@ -337,7 +337,12 @@
       "slug": "28-linktree-lite",
       "title": "Linktree Lite",
       "port": 3028,
-      "status": "pending"
+      "status": "done",
+      "tests": 35,
+      "buildOk": "true",
+      "screenshots": 2,
+      "summary": "Link-in-bio page builder where outbound URLs are validated on the parsed protocol so javascript: and data: cannot reach an href, every link carries rel=noopener, clicks are counted server-side in the same request as the redirect, and the public page is server-rendered for crawlers.",
+      "updatedAt": "2026-12-02T21:46:34.422Z"
     },
     {
       "n": 29,

@@ -1,0 +1,14 @@
+services:
+  28-linktree-lite:
+    build: .
+    ports:
+      - "3028:3028"
+    volumes:
+      # the SQLite file lives on a volume so data survives 'docker compose down'
+      - 28-linktree-lite-data:/data
+    environment:
+      - DATA_DIR=/data
+    restart: unless-stopped
+
+volumes:
+  28-linktree-lite-data:
