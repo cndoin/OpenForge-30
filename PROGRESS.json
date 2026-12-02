@@ -193,7 +193,12 @@
       "slug": "16-invoice-ninja-lite",
       "title": "Invoice Ninja Lite",
       "port": 3016,
-      "status": "pending"
+      "status": "done",
+      "tests": 33,
+      "buildOk": "true",
+      "screenshots": 2,
+      "summary": "Invoicing with integer-cent money arithmetic throughout: subtotals, discounts that reduce the taxable base, tax rounded once on that base rather than per line, part payments, and a status derived from payments and dates rather than set by hand.",
+      "updatedAt": "2026-12-02T20:37:41.604Z"
     },
     {
       "n": 17,

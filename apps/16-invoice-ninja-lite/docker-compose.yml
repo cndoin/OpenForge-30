@@ -1,0 +1,14 @@
+services:
+  16-invoice-ninja-lite:
+    build: .
+    ports:
+      - "3016:3016"
+    volumes:
+      # the SQLite file lives on a volume so data survives 'docker compose down'
+      - 16-invoice-ninja-lite-data:/data
+    environment:
+      - DATA_DIR=/data
+    restart: unless-stopped
+
+volumes:
+  16-invoice-ninja-lite-data:
