@@ -145,7 +145,12 @@
       "slug": "12-dub-lite",
       "title": "Dub Lite",
       "port": 3012,
-      "status": "pending"
+      "status": "done",
+      "tests": 24,
+      "buildOk": "true",
+      "screenshots": 2,
+      "summary": "URL shortener with custom slugs, click caps, expiry, disable/enable, and per-link stats. Targets are validated so the redirector cannot be pointed at javascript:/data:/file: URLs, at URLs with embedded credentials, or at protocol-relative addresses.",
+      "updatedAt": "2026-12-02T20:14:28.619Z"
     },
     {
       "n": 13,

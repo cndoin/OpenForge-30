@@ -1,0 +1,14 @@
+services:
+  12-dub-lite:
+    build: .
+    ports:
+      - "3012:3012"
+    volumes:
+      # the SQLite file lives on a volume so data survives 'docker compose down'
+      - 12-dub-lite-data:/data
+    environment:
+      - DATA_DIR=/data
+    restart: unless-stopped
+
+volumes:
+  12-dub-lite-data:
