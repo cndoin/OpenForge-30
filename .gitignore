@@ -7,3 +7,5 @@ playwright-report/
 diag.png
 VERIFY.json
 .DS_Store
+# per-app schema input, injected into lib/db.ts by scripts/apply-schema.mjs
+apps/*/schema.sql
