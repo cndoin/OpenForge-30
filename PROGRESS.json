@@ -289,7 +289,12 @@
       "slug": "24-expense-splitwise-lite",
       "title": "Splitwise Lite",
       "port": 3024,
-      "status": "pending"
+      "status": "done",
+      "tests": 29,
+      "buildOk": "true",
+      "screenshots": 2,
+      "summary": "Group expense splitter where every share is integer cents apportioned by largest remainder so shares sum to exactly the amount, deterministically, and the settle-up plan is withheld whenever the ledger does not balance to zero.",
+      "updatedAt": "2026-12-02T21:24:33.460Z"
     },
     {
       "n": 25,

@@ -1,0 +1,14 @@
+services:
+  24-expense-splitwise-lite:
+    build: .
+    ports:
+      - "3024:3024"
+    volumes:
+      # the SQLite file lives on a volume so data survives 'docker compose down'
+      - 24-expense-splitwise-lite-data:/data
+    environment:
+      - DATA_DIR=/data
+    restart: unless-stopped
+
+volumes:
+  24-expense-splitwise-lite-data:

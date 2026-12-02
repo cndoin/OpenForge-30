@@ -40,7 +40,7 @@ the data is still there, and I have looked at a screenshot of it.
 | 21 | [Trello Lite](apps/21-kanban-trello-lite) | Trello | 24 | **done** |
 | 22 | Outline Lite | Confluence | — | pending |
 | 23 | StrawPoll Lite | StrawPoll | — | pending |
-| 24 | Splitwise Lite | Splitwise | — | pending |
+| 24 | [Splitwise Lite](apps/24-expense-splitwise-lite) | Splitwise | 29 | **done** |
 | 25 | JSON Playground Lite | DevUtils | — | pending |
 | 26 | Mermaid Studio Lite | Lucidchart | — | pending |
 | 27 | Headway Lite | Headway | — | pending |
