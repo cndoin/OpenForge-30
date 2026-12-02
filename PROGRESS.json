@@ -229,7 +229,12 @@
       "slug": "19-rss-reader-lite",
       "title": "RSS Reader Lite",
       "port": 3019,
-      "status": "pending"
+      "status": "done",
+      "tests": 25,
+      "buildOk": "true",
+      "screenshots": 2,
+      "summary": "Feed reader with an SSRF policy that refuses loopback, RFC1918, link-local and metadata addresses and does not follow redirects, plus a parser that decodes entities before stripping markup so escaped feeds render as text. Items dedupe on (feed_id, guid).",
+      "updatedAt": "2026-12-02T20:58:40.782Z"
     },
     {
       "n": 20,

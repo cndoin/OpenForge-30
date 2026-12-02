@@ -221,6 +221,68 @@ test.describe("Typeform Lite — submission validation", () => {
   });
 });
 
+test.describe("Typeform Lite — clearing responses", () => {
+  test("deleting without a response_id clears ALL responses", async ({ page }) => {
+    const { id, slug, questionIds } = await createForm(page, {
+      published: true,
+      questions: [{ type: "short_text", label: "Name", required: true }],
+    });
+
+    for (const name of ["Ada", "Grace", "Alan"]) {
+      await page.request.post(`/api/f/${slug}`, {
+        data: { answers: { [questionIds[0]]: name } },
+      });
+    }
+
+    const before = await (
+      await page.request.get(`/api/forms/${id}/responses`)
+    ).json();
+    expect(before.responses.length).toBe(3);
+
+    // No response_id: this means "clear the whole form".
+    //
+    // Number(null) is 0 and Number.isInteger(0) is true, so a version of this route
+    // that used Number(url.searchParams.get("response_id")) took the single-response
+    // branch, deleted id 0, removed nothing, and returned 200 "deleted: 0". A caller
+    // clearing a form's results would have been told it worked.
+    const r = await page.request.delete(`/api/forms/${id}/responses`);
+    expect(r.status()).toBe(200);
+
+    const after = await (
+      await page.request.get(`/api/forms/${id}/responses`)
+    ).json();
+    expect(after.responses.length).toBe(0);
+  });
+
+  test("deleting one response removes only that one", async ({ page }) => {
+    const { id, slug, questionIds } = await createForm(page, {
+      published: true,
+      questions: [{ type: "short_text", label: "Name", required: true }],
+    });
+
+    for (const name of ["Ada", "Grace"]) {
+      await page.request.post(`/api/f/${slug}`, {
+        data: { answers: { [questionIds[0]]: name } },
+      });
+    }
+
+    const before = await (
+      await page.request.get(`/api/forms/${id}/responses`)
+    ).json();
+    const victim = before.responses[0].id as number;
+
+    const r = await page.request.delete(
+      `/api/forms/${id}/responses?response_id=${victim}`
+    );
+    expect(r.status()).toBe(200);
+
+    const after = await (
+      await page.request.get(`/api/forms/${id}/responses`)
+    ).json();
+    expect(after.responses.length).toBe(1);
+    expect(after.responses[0].id).not.toBe(victim);
+  });
+});
 test.describe("Typeform Lite — builder validation", () => {
   test("refuses duplicate form slugs", async ({ page }) => {
     const slug = uniq("dupe");

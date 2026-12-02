@@ -77,7 +77,15 @@ export async function DELETE(
     if (!Number.isInteger(formId)) return badRequest("bad form id");
 
     const url = new URL(req.url);
-    const responseId = Number(url.searchParams.get("response_id"));
+    // Number(null) is 0 and Number.isInteger(0) is true, so the old form took the
+    // single-response branch for a request that meant "delete ALL responses": it
+    // deleted id 0, removed nothing, and reported success. A caller clearing a
+    // form's results would have been told it worked.
+    const rawResponseId = url.searchParams.get("response_id");
+    const responseId =
+      rawResponseId === null || rawResponseId.trim() === ""
+        ? NaN
+        : Number(rawResponseId);
 
     const d = db();
     if (!d.prepare("SELECT id FROM forms WHERE id = ?").get(formId)) {

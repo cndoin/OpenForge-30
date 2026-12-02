@@ -45,7 +45,10 @@ export async function POST(req: Request) {
 export async function DELETE(req: Request) {
   try {
     const url = new URL(req.url);
-    const id = Number(url.searchParams.get("id"));
+    // Number(null) is 0, which is a valid integer, so a missing id was reported as
+    // "no such subscriber" instead of "subscriber id is required".
+    const rawId = url.searchParams.get("id");
+    const id = rawId === null || rawId.trim() === "" ? NaN : Number(rawId);
     if (!Number.isInteger(id)) return badRequest("subscriber id is required");
 
     const d = db();

@@ -1,0 +1,14 @@
+services:
+  19-rss-reader-lite:
+    build: .
+    ports:
+      - "3019:3019"
+    volumes:
+      # the SQLite file lives on a volume so data survives 'docker compose down'
+      - 19-rss-reader-lite-data:/data
+    environment:
+      - DATA_DIR=/data
+    restart: unless-stopped
+
+volumes:
+  19-rss-reader-lite-data:
