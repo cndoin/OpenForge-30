@@ -205,7 +205,12 @@
       "slug": "17-toggl-lite",
       "title": "Toggl Lite",
       "port": 3017,
-      "status": "pending"
+      "status": "done",
+      "tests": 21,
+      "buildOk": "true",
+      "screenshots": 2,
+      "summary": "Time tracker where 'only one timer runs at a time' is enforced by a partial UNIQUE index rather than a check, durations are clamped at zero, a second stop cannot rewrite the first end time, and earnings use an integer-cent hourly rate.",
+      "updatedAt": "2026-12-02T20:41:37.669Z"
     },
     {
       "n": 18,

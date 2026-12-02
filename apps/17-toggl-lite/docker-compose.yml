@@ -1,0 +1,14 @@
+services:
+  17-toggl-lite:
+    build: .
+    ports:
+      - "3017:3017"
+    volumes:
+      # the SQLite file lives on a volume so data survives 'docker compose down'
+      - 17-toggl-lite-data:/data
+    environment:
+      - DATA_DIR=/data
+    restart: unless-stopped
+
+volumes:
+  17-toggl-lite-data:
