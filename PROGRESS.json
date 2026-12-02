@@ -241,7 +241,12 @@
       "slug": "20-bookmark-raindrop-lite",
       "title": "Raindrop Lite",
       "port": 3020,
-      "status": "pending"
+      "status": "done",
+      "tests": 23,
+      "buildOk": "true",
+      "screenshots": 2,
+      "summary": "Bookmark manager whose URL normaliser collapses case, www, trailing slashes and tracking parameters so the same page cannot be saved twice, with a UNIQUE index on the normalised URL as the guard. Tags are normalised and orphan tags removed on delete.",
+      "updatedAt": "2026-12-02T21:03:29.889Z"
     },
     {
       "n": 21,

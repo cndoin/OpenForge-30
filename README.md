@@ -36,7 +36,7 @@ the data is still there, and I have looked at a screenshot of it.
 | 17 | Toggl Lite | Toggl Track | — | pending |
 | 18 | Habitica Lite | Streaks | — | pending |
 | 19 | RSS Reader Lite | Feedly | — | pending |
-| 20 | Raindrop Lite | Raindrop.io | — | pending |
+| 20 | [Raindrop Lite](apps/20-bookmark-raindrop-lite) | Raindrop.io | 23 | **done** |
 | 21 | Trello Lite | Trello | — | pending |
 | 22 | Outline Lite | Confluence | — | pending |
 | 23 | StrawPoll Lite | StrawPoll | — | pending |

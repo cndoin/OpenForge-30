@@ -1,0 +1,14 @@
+services:
+  20-bookmark-raindrop-lite:
+    build: .
+    ports:
+      - "3020:3020"
+    volumes:
+      # the SQLite file lives on a volume so data survives 'docker compose down'
+      - 20-bookmark-raindrop-lite-data:/data
+    environment:
+      - DATA_DIR=/data
+    restart: unless-stopped
+
+volumes:
+  20-bookmark-raindrop-lite-data:
