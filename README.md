@@ -42,7 +42,7 @@ the data is still there, and I have looked at a screenshot of it.
 | 23 | StrawPoll Lite | StrawPoll | — | pending |
 | 24 | [Splitwise Lite](apps/24-expense-splitwise-lite) | Splitwise | 29 | **done** |
 | 25 | [JSON Playground Lite](apps/25-json-playground-lite) | DevUtils | 79 | **done** |
-| 26 | Mermaid Studio Lite | Lucidchart | — | pending |
+| 26 | [Mermaid Studio Lite](apps/26-mermaid-studio-lite) | Lucidchart | 47 | **done** |
 | 27 | Headway Lite | Headway | — | pending |
 | 28 | Linktree Lite | Linktree | — | pending |
 | 29 | Anki Lite | Anki Web | — | pending |

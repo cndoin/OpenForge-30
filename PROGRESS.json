@@ -313,7 +313,12 @@
       "slug": "26-mermaid-studio-lite",
       "title": "Mermaid Studio Lite",
       "port": 3026,
-      "status": "pending"
+      "status": "done",
+      "tests": 47,
+      "buildOk": "true",
+      "screenshots": 2,
+      "summary": "Diagram-as-code studio with a hand-written Mermaid flowchart subset that parses to real SVG: four node shapes, four edge kinds, labelled edges, layered longest-path layout that survives cycles, and unsupported diagram types refused by name rather than drawn as empty boxes.",
+      "updatedAt": "2026-12-02T21:36:35.884Z"
     },
     {
       "n": 27,

@@ -1,0 +1,14 @@
+services:
+  26-mermaid-studio-lite:
+    build: .
+    ports:
+      - "3026:3026"
+    volumes:
+      # the SQLite file lives on a volume so data survives 'docker compose down'
+      - 26-mermaid-studio-lite-data:/data
+    environment:
+      - DATA_DIR=/data
+    restart: unless-stopped
+
+volumes:
+  26-mermaid-studio-lite-data:
