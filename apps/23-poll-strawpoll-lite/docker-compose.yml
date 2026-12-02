@@ -1,0 +1,14 @@
+services:
+  23-poll-strawpoll-lite:
+    build: .
+    ports:
+      - "3023:3023"
+    volumes:
+      # the SQLite file lives on a volume so data survives 'docker compose down'
+      - 23-poll-strawpoll-lite-data:/data
+    environment:
+      - DATA_DIR=/data
+    restart: unless-stopped
+
+volumes:
+  23-poll-strawpoll-lite-data:
