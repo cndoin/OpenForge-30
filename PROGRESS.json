@@ -1,0 +1,43 @@
+{
+  "project": "OpenForge-30",
+  "version": 1,
+  "startedAt": "2026-12-03T02:50:00Z",
+  "stack": {
+    "frontend": "Next.js 15 App Router + Tailwind CSS + lucide-react",
+    "backend": "Next.js route handlers",
+    "db": "SQLite via better-sqlite3, schema auto-created on first access",
+    "tests": "Playwright chromium, one worker, real server, real database"
+  },
+  "apps": [
+    { "n": 1, "slug": "01-notion-lite", "title": "Notion Lite", "port": 3001, "status": "done", "tests": 9, "buildOk": true, "screenshots": 2, "summary": "Block-based workspace: nested pages, 9 block types, todo checkboxes, full-text search over titles and block content, keyboard shortcuts (Enter splits a block, Tab cycles type, Backspace merges)." },
+    { "n": 2, "slug": "02-linear-lite", "title": "Linear Lite", "port": 3002, "status": "pending" },
+    { "n": 3, "slug": "03-postman-lite", "title": "Postman Lite", "port": 3003, "status": "pending" },
+    { "n": 4, "slug": "04-plausible-lite", "title": "Plausible Lite", "port": 3004, "status": "pending" },
+    { "n": 5, "slug": "05-uptime-kuma-lite", "title": "Uptime Kuma Lite", "port": 3005, "status": "pending" },
+    { "n": 6, "slug": "06-excalidraw-lite", "title": "Excalidraw Lite", "port": 3006, "status": "pending" },
+    { "n": 7, "slug": "07-airtable-lite", "title": "Airtable Lite", "port": 3007, "status": "pending" },
+    { "n": 8, "slug": "08-calendly-lite", "title": "Calendly Lite", "port": 3008, "status": "pending" },
+    { "n": 9, "slug": "09-typeform-lite", "title": "Typeform Lite", "port": 3009, "status": "pending" },
+    { "n": 10, "slug": "10-bitwarden-lite", "title": "Bitwarden Lite", "port": 3010, "status": "pending" },
+    { "n": 11, "slug": "11-pastefy-lite", "title": "Pastefy Lite", "port": 3011, "status": "pending" },
+    { "n": 12, "slug": "12-dub-lite", "title": "Dub Lite", "port": 3012, "status": "pending" },
+    { "n": 13, "slug": "13-canny-lite", "title": "Canny Lite", "port": 3013, "status": "pending" },
+    { "n": 14, "slug": "14-statuspage-lite", "title": "Statuspage Lite", "port": 3014, "status": "pending" },
+    { "n": 15, "slug": "15-docuseal-lite", "title": "DocuSeal Lite", "port": 3015, "status": "pending" },
+    { "n": 16, "slug": "16-invoice-ninja-lite", "title": "Invoice Ninja Lite", "port": 3016, "status": "pending" },
+    { "n": 17, "slug": "17-toggl-lite", "title": "Toggl Lite", "port": 3017, "status": "pending" },
+    { "n": 18, "slug": "18-habitica-lite", "title": "Habitica Lite", "port": 3018, "status": "pending" },
+    { "n": 19, "slug": "19-rss-reader-lite", "title": "RSS Reader Lite", "port": 3019, "status": "pending" },
+    { "n": 20, "slug": "20-bookmark-raindrop-lite", "title": "Raindrop Lite", "port": 3020, "status": "pending" },
+    { "n": 21, "slug": "21-kanban-trello-lite", "title": "Trello Lite", "port": 3021, "status": "pending" },
+    { "n": 22, "slug": "22-wiki-outline-lite", "title": "Outline Lite", "port": 3022, "status": "pending" },
+    { "n": 23, "slug": "23-poll-strawpoll-lite", "title": "StrawPoll Lite", "port": 3023, "status": "pending" },
+    { "n": 24, "slug": "24-expense-splitwise-lite", "title": "Splitwise Lite", "port": 3024, "status": "pending" },
+    { "n": 25, "slug": "25-json-playground-lite", "title": "JSON Playground Lite", "port": 3025, "status": "pending" },
+    { "n": 26, "slug": "26-mermaid-studio-lite", "title": "Mermaid Studio Lite", "port": 3026, "status": "pending" },
+    { "n": 27, "slug": "27-changelog-headway-lite", "title": "Headway Lite", "port": 3027, "status": "pending" },
+    { "n": 28, "slug": "28-linktree-lite", "title": "Linktree Lite", "port": 3028, "status": "pending" },
+    { "n": 29, "slug": "29-flashcards-anki-lite", "title": "Anki Lite", "port": 3029, "status": "pending" },
+    { "n": 30, "slug": "30-cron-job-monitor-lite", "title": "Cron Monitor Lite", "port": 3030, "status": "pending" }
+  ]
+}

@@ -1,0 +1,14 @@
+services:
+  01-notion-lite:
+    build: .
+    ports:
+      - "3001:3001"
+    volumes:
+      # the SQLite file lives on a volume so data survives 'docker compose down'
+      - 01-notion-lite-data:/data
+    environment:
+      - DATA_DIR=/data
+    restart: unless-stopped
+
+volumes:
+  01-notion-lite-data:

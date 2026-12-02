@@ -1,0 +1,9 @@
+node_modules/
+.next/
+data/
+test-results/
+playwright-report/
+*.log
+diag.png
+VERIFY.json
+.DS_Store
