@@ -1,0 +1,14 @@
+services:
+  30-cron-job-monitor-lite:
+    build: .
+    ports:
+      - "3030:3030"
+    volumes:
+      # the SQLite file lives on a volume so data survives 'docker compose down'
+      - 30-cron-job-monitor-lite-data:/data
+    environment:
+      - DATA_DIR=/data
+    restart: unless-stopped
+
+volumes:
+  30-cron-job-monitor-lite-data:

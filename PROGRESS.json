@@ -361,7 +361,12 @@
       "slug": "30-cron-job-monitor-lite",
       "title": "Cron Monitor Lite",
       "port": 3030,
-      "status": "pending"
+      "status": "done",
+      "tests": 29,
+      "buildOk": "true",
+      "screenshots": 2,
+      "summary": "Cron heartbeat monitor that stays quiet when it should: a new monitor is pending rather than down, the deadline is period-plus-grace, a paused monitor is not down, a run in progress is slow not dead, and a fail ping is down immediately. Duplicate check-in URLs are token-checked write credentials that can be rotated.",
+      "updatedAt": "2026-12-02T21:55:00.369Z"
     }
   ]
 }
