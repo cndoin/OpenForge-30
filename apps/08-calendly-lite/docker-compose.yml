@@ -1,0 +1,14 @@
+services:
+  08-calendly-lite:
+    build: .
+    ports:
+      - "3008:3008"
+    volumes:
+      # the SQLite file lives on a volume so data survives 'docker compose down'
+      - 08-calendly-lite-data:/data
+    environment:
+      - DATA_DIR=/data
+    restart: unless-stopped
+
+volumes:
+  08-calendly-lite-data:

@@ -24,7 +24,7 @@ the data is still there, and I have looked at a screenshot of it.
 | 05 | [Uptime Kuma Lite](apps/05-uptime-kuma-lite) | Pingdom / Datadog | 17 | **done** |
 | 06 | [Excalidraw Lite](apps/06-excalidraw-lite) | Miro | 14 | **done** |
 | 07 | [Airtable Lite](apps/07-airtable-lite) | Airtable | 20 | **done** |
-| 08 | Calendly Lite | Calendly | — | pending |
+| 08 | [Calendly Lite](apps/08-calendly-lite) | Calendly | 18 | **done** |
 | 09 | Typeform Lite | Typeform | — | pending |
 | 10 | Bitwarden Lite | 1Password | — | pending |
 | 11 | Pastefy Lite | Pastebin | — | pending |

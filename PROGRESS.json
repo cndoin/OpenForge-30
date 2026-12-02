@@ -97,7 +97,12 @@
       "slug": "08-calendly-lite",
       "title": "Calendly Lite",
       "port": 3008,
-      "status": "pending"
+      "status": "done",
+      "tests": 18,
+      "buildOk": "true",
+      "screenshots": 2,
+      "summary": "Scheduling tool: weekly availability windows, slot generation that respects durations and two-sided buffers, self-serve booking with a confirmation, cancellation that frees the slot again, and multiple event types sharing one calendar.",
+      "updatedAt": "2026-12-02T19:59:42.146Z"
     },
     {
       "n": 9,
