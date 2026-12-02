@@ -1,0 +1,14 @@
+services:
+  27-changelog-headway-lite:
+    build: .
+    ports:
+      - "3027:3027"
+    volumes:
+      # the SQLite file lives on a volume so data survives 'docker compose down'
+      - 27-changelog-headway-lite-data:/data
+    environment:
+      - DATA_DIR=/data
+    restart: unless-stopped
+
+volumes:
+  27-changelog-headway-lite-data:

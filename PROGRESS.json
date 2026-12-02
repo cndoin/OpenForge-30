@@ -325,7 +325,12 @@
       "slug": "27-changelog-headway-lite",
       "title": "Headway Lite",
       "port": 3027,
-      "status": "pending"
+      "status": "done",
+      "tests": 32,
+      "buildOk": "true",
+      "screenshots": 2,
+      "summary": "Product changelog with an embeddable widget: the public feed filters by a positive allow-list so drafts can never leak, bodies ship as structured blocks so nothing an author writes becomes markup on a host page, and the embed bakes in the origin so a page cannot redirect it.",
+      "updatedAt": "2026-12-02T21:41:34.279Z"
     },
     {
       "n": 28,
