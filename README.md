@@ -20,7 +20,7 @@ the data is still there, and I have looked at a screenshot of it.
 | 01 | [Notion Lite](apps/01-notion-lite) | Notion | 9 | **done** |
 | 02 | [Linear Lite](apps/02-linear-lite) | Linear | 10 | **done** |
 | 03 | [Postman Lite](apps/03-postman-lite) | Postman | 12 | **done** |
-| 04 | Plausible Lite | Plausible Analytics | — | pending |
+| 04 | [Plausible Lite](apps/04-plausible-lite) | Plausible Analytics | 15 | **done** |
 | 05 | Uptime Kuma Lite | Pingdom / Datadog | — | pending |
 | 06 | Excalidraw Lite | Miro | — | pending |
 | 07 | Airtable Lite | Airtable | — | pending |

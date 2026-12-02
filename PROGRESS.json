@@ -49,7 +49,12 @@
       "slug": "04-plausible-lite",
       "title": "Plausible Lite",
       "port": 3004,
-      "status": "pending"
+      "status": "done",
+      "tests": 15,
+      "buildOk": "true",
+      "screenshots": 2,
+      "summary": "Privacy-first web analytics: cookie-free visitor ids, CORS beacon ingest, a served tracking script, and a dashboard with pageviews/visitors/new/returning, a 30-day chart, top pages, referrers, devices and countries.",
+      "updatedAt": "2026-12-02T19:29:14.904Z"
     },
     {
       "n": 5,
