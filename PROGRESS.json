@@ -217,7 +217,12 @@
       "slug": "18-habitica-lite",
       "title": "Habitica Lite",
       "port": 3018,
-      "status": "pending"
+      "status": "done",
+      "tests": 20,
+      "buildOk": "true",
+      "screenshots": 2,
+      "summary": "Gamified habit tracker where a daily check-in counts once per day via a UNIQUE index on (habit_id, day, direction), level is derived from total XP so it cannot drift, and HP is clamped to [0, max].",
+      "updatedAt": "2026-12-02T20:44:59.786Z"
     },
     {
       "n": 19,

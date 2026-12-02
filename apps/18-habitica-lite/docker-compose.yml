@@ -1,0 +1,14 @@
+services:
+  18-habitica-lite:
+    build: .
+    ports:
+      - "3018:3018"
+    volumes:
+      # the SQLite file lives on a volume so data survives 'docker compose down'
+      - 18-habitica-lite-data:/data
+    environment:
+      - DATA_DIR=/data
+    restart: unless-stopped
+
+volumes:
+  18-habitica-lite-data:
