@@ -29,7 +29,7 @@ the data is still there, and I have looked at a screenshot of it.
 | 10 | [Bitwarden Lite](apps/10-bitwarden-lite) | 1Password | 17 | **done** |
 | 11 | [Pastefy Lite](apps/11-pastefy-lite) | Pastebin | 19 | **done** |
 | 12 | [Dub Lite](apps/12-dub-lite) | Bitly | 24 | **done** |
-| 13 | Canny Lite | Canny | — | pending |
+| 13 | [Canny Lite](apps/13-canny-lite) | Canny | 19 | **done** |
 | 14 | Statuspage Lite | Atlassian Statuspage | — | pending |
 | 15 | DocuSeal Lite | DocuSign | — | pending |
 | 16 | Invoice Ninja Lite | FreshBooks | — | pending |

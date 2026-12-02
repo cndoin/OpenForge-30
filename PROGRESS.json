@@ -157,7 +157,12 @@
       "slug": "13-canny-lite",
       "title": "Canny Lite",
       "port": 3013,
-      "status": "pending"
+      "status": "done",
+      "tests": 19,
+      "buildOk": "true",
+      "screenshots": 2,
+      "summary": "Feedback board with posts, five-state status pipeline, comments and one-vote-per-voter enforced by a UNIQUE index rather than a check. Vote counts are recounted from the votes table after every change instead of being incremented.",
+      "updatedAt": "2026-12-02T20:19:24.301Z"
     },
     {
       "n": 14,
