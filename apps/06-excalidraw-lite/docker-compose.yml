@@ -1,0 +1,14 @@
+services:
+  06-excalidraw-lite:
+    build: .
+    ports:
+      - "3006:3006"
+    volumes:
+      # the SQLite file lives on a volume so data survives 'docker compose down'
+      - 06-excalidraw-lite-data:/data
+    environment:
+      - DATA_DIR=/data
+    restart: unless-stopped
+
+volumes:
+  06-excalidraw-lite-data:

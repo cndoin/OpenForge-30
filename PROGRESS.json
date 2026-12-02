@@ -73,7 +73,12 @@
       "slug": "06-excalidraw-lite",
       "title": "Excalidraw Lite",
       "port": 3006,
-      "status": "pending"
+      "status": "done",
+      "tests": 14,
+      "buildOk": "true",
+      "screenshots": 2,
+      "summary": "SVG drawing canvas: rectangle/ellipse/diamond/line/arrow/text, drag to draw, selection and delete, undo, colour picker, dot grid, multiple boards with server-side element validation.",
+      "updatedAt": "2026-12-02T19:40:11.578Z"
     },
     {
       "n": 7,
