@@ -169,7 +169,12 @@
       "slug": "14-statuspage-lite",
       "title": "Statuspage Lite",
       "port": 3014,
-      "status": "pending"
+      "status": "done",
+      "tests": 25,
+      "buildOk": "true",
+      "screenshots": 2,
+      "summary": "Status page where component status is DERIVED from open incidents rather than stored independently, so the banner and the incident list cannot disagree. Worst impact wins, resolving restores operational, reopening clears resolved_at. Includes a 30-day strip, incident timelines and email capture.",
+      "updatedAt": "2026-12-02T20:23:36.112Z"
     },
     {
       "n": 15,

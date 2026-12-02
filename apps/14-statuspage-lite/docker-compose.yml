@@ -1,0 +1,14 @@
+services:
+  14-statuspage-lite:
+    build: .
+    ports:
+      - "3014:3014"
+    volumes:
+      # the SQLite file lives on a volume so data survives 'docker compose down'
+      - 14-statuspage-lite-data:/data
+    environment:
+      - DATA_DIR=/data
+    restart: unless-stopped
+
+volumes:
+  14-statuspage-lite-data:
