@@ -1,0 +1,14 @@
+services:
+  07-airtable-lite:
+    build: .
+    ports:
+      - "3007:3007"
+    volumes:
+      # the SQLite file lives on a volume so data survives 'docker compose down'
+      - 07-airtable-lite-data:/data
+    environment:
+      - DATA_DIR=/data
+    restart: unless-stopped
+
+volumes:
+  07-airtable-lite-data:

@@ -23,7 +23,7 @@ the data is still there, and I have looked at a screenshot of it.
 | 04 | [Plausible Lite](apps/04-plausible-lite) | Plausible Analytics | 15 | **done** |
 | 05 | [Uptime Kuma Lite](apps/05-uptime-kuma-lite) | Pingdom / Datadog | 17 | **done** |
 | 06 | [Excalidraw Lite](apps/06-excalidraw-lite) | Miro | 14 | **done** |
-| 07 | Airtable Lite | Airtable | — | pending |
+| 07 | [Airtable Lite](apps/07-airtable-lite) | Airtable | 20 | **done** |
 | 08 | Calendly Lite | Calendly | — | pending |
 | 09 | Typeform Lite | Typeform | — | pending |
 | 10 | Bitwarden Lite | 1Password | — | pending |

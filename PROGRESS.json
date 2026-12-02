@@ -85,7 +85,12 @@
       "slug": "07-airtable-lite",
       "title": "Airtable Lite",
       "port": 3007,
-      "status": "pending"
+      "status": "done",
+      "tests": 20,
+      "buildOk": "true",
+      "screenshots": 2,
+      "summary": "Runtime-schema spreadsheet: add and drop columns of five types while the app is running, typed cell validation, JSON rows, search, and cascade cleanup when a column or table is deleted.",
+      "updatedAt": "2026-12-02T19:43:28.688Z"
     },
     {
       "n": 8,
