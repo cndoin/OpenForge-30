@@ -37,7 +37,12 @@
       "slug": "03-postman-lite",
       "title": "Postman Lite",
       "port": 3003,
-      "status": "pending"
+      "status": "done",
+      "tests": 12,
+      "buildOk": "true",
+      "screenshots": 2,
+      "summary": "HTTP client: collections, requests, header/body editors, send with response viewer, history log. SSRF is treated as the feature it is: loopback, link-local, RFC1918 and non-http schemes refuse by default, redirects are not followed, response bodies are capped.",
+      "updatedAt": "2026-12-02T19:20:45.386Z"
     },
     {
       "n": 4,

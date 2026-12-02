@@ -1,0 +1,14 @@
+services:
+  03-postman-lite:
+    build: .
+    ports:
+      - "3003:3003"
+    volumes:
+      # the SQLite file lives on a volume so data survives 'docker compose down'
+      - 03-postman-lite-data:/data
+    environment:
+      - DATA_DIR=/data
+    restart: unless-stopped
+
+volumes:
+  03-postman-lite-data:
