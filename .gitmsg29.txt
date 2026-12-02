@@ -1,0 +1,48 @@
+feat(apps): 29-flashcards-anki-lite
+
+Spaced repetition with SM-2, and the 35 tests are almost entirely about the arithmetic.
+SM-2 is a forty-year-old forty-line algorithm; getting it wrong is easy and the failures
+are silent.
+
+EASE IS AN INTEGER PERCENT (250 = 2.50). The textbook version uses a float ease factor
+and multiplies. Do that and 2.5 meeting a 0.72 factor gives 1.7999999999999998, which is
+not 2.0 and does not behave like it after thousands of reviews. Every value stays an
+integer here, and a test runs twenty consecutive reviews asserting the STORED ease,
+interval and repetition count are all integers.
+
+THE EASE FLOOR IS 1.30. Without it a card graded badly enough converges toward zero and
+then never comes back, because its interval is zero. Thirty grade-0 reviews in a row, and
+the test asserts ease lands exactly on 130 and the interval is still 1 -- not 0, which
+would make the card due forever.
+
+A LAPSE RESETS, IT DOES NOT SHRINK. A failing grade sets the interval to one day and the
+repetition counter to 0. Merely shrinking the interval produces a card that returns in two
+days, is failed again, and never leaves the queue.
+
+DUE DATES ARE CALENDAR DATES. `Date.now() + interval * 86400000` crosses a
+daylight-saving boundary by an hour, so a card due tomorrow can be due yesterday. The date
+is built from UTC year/month/day, and a test asserts the due instant is exactly midnight
+UTC.
+
+THE SCHEDULE IS COMPUTED SERVER-SIDE FROM THE STORED CARD. A request that sends its own
+`interval_days: 9999, ease: 9999, due_at: 2099` is ignored entirely -- there is a test for
+exactly that payload. Accepting client state would let a stale tab left open overnight
+write yesterday's schedule over today's.
+
+Every review logs BOTH sides (ease_before/after, interval_before/after), so a schedule can
+be reconstructed and audited instead of taken on trust.
+
+Two test failures, both my assertions rather than the product:
+  - "one day ahead" was asserted as an elapsed duration. This is DATE scheduling: reviewed
+    at 21:40 UTC, the due instant is two hours away and that is correct, because the card
+    is due tomorrow. The test now asserts the calendar date advanced by exactly one day,
+    which is the property the code actually guarantees and which does not depend on what
+    time the suite runs.
+  - grading the only card in a deck ENDS the session, so the outcome line inside the study
+    pane was gone before the assertion ran. The test now uses two cards, so grading the
+    first genuinely advances the queue -- and it asserts the advance.
+
+The screenshot shows all four buttons reading "1 day" on a new card. That looks like a bug
+and is not: a new card's first interval is 1 day whichever button is pressed; the grades
+differ in what they do to EASE, which is what governs every interval after that. The
+buttons report what they will actually do rather than a comfortable lie.

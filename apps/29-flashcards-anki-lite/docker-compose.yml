@@ -1,0 +1,14 @@
+services:
+  29-flashcards-anki-lite:
+    build: .
+    ports:
+      - "3029:3029"
+    volumes:
+      # the SQLite file lives on a volume so data survives 'docker compose down'
+      - 29-flashcards-anki-lite-data:/data
+    environment:
+      - DATA_DIR=/data
+    restart: unless-stopped
+
+volumes:
+  29-flashcards-anki-lite-data:

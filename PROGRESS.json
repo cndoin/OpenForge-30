@@ -349,7 +349,12 @@
       "slug": "29-flashcards-anki-lite",
       "title": "Anki Lite",
       "port": 3029,
-      "status": "pending"
+      "status": "done",
+      "tests": 35,
+      "buildOk": "true",
+      "screenshots": 2,
+      "summary": "Spaced-repetition flashcards with SM-2 implemented in integer percentages so a card's history never drifts, a 1.30 ease floor so a failing card is still shown again, lapse-resets-interval, calendar-date scheduling that survives DST, and server-computed scheduling the client cannot dictate.",
+      "updatedAt": "2026-12-02T21:51:09.197Z"
     },
     {
       "n": 30,
