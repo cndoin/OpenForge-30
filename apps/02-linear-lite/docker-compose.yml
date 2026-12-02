@@ -1,0 +1,14 @@
+services:
+  02-linear-lite:
+    build: .
+    ports:
+      - "3002:3002"
+    volumes:
+      # the SQLite file lives on a volume so data survives 'docker compose down'
+      - 02-linear-lite-data:/data
+    environment:
+      - DATA_DIR=/data
+    restart: unless-stopped
+
+volumes:
+  02-linear-lite-data:

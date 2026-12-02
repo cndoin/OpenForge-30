@@ -18,7 +18,7 @@ the data is still there, and I have looked at a screenshot of it.
 | # | App | Replaces | Tests | Status |
 |---:|---|---|---:|---|
 | 01 | [Notion Lite](apps/01-notion-lite) | Notion | 9 | **done** |
-| 02 | Linear Lite | Linear | — | pending |
+| 02 | [Linear Lite](apps/02-linear-lite) | Linear | 10 | **done** |
 | 03 | Postman Lite | Postman | — | pending |
 | 04 | Plausible Lite | Plausible Analytics | — | pending |
 | 05 | Uptime Kuma Lite | Pingdom / Datadog | — | pending |
