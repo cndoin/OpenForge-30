@@ -61,7 +61,12 @@
       "slug": "05-uptime-kuma-lite",
       "title": "Uptime Kuma Lite",
       "port": 3005,
-      "status": "pending"
+      "status": "done",
+      "tests": 17,
+      "buildOk": "true",
+      "screenshots": 2,
+      "summary": "Uptime monitor: per-monitor intervals, expected status codes, body keyword assertions, bounded redirect following, timeouts, 24h uptime percentages, and an incident lifecycle that opens one incident per outage and closes it on recovery.",
+      "updatedAt": "2026-12-02T19:34:08.852Z"
     },
     {
       "n": 6,

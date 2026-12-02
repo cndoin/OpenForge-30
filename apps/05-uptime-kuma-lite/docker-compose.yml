@@ -1,0 +1,14 @@
+services:
+  05-uptime-kuma-lite:
+    build: .
+    ports:
+      - "3005:3005"
+    volumes:
+      # the SQLite file lives on a volume so data survives 'docker compose down'
+      - 05-uptime-kuma-lite-data:/data
+    environment:
+      - DATA_DIR=/data
+    restart: unless-stopped
+
+volumes:
+  05-uptime-kuma-lite-data:
