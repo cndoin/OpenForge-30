@@ -253,7 +253,12 @@
       "slug": "21-kanban-trello-lite",
       "title": "Trello Lite",
       "port": 3021,
-      "status": "pending"
+      "status": "done",
+      "tests": 24,
+      "buildOk": "true",
+      "screenshots": 2,
+      "summary": "Kanban board whose card positions are renumbered to contiguous integers 0..n-1 after every move inside one transaction, so order is unambiguous rather than merely sortable. Labels are board-scoped; a card cannot cross boards.",
+      "updatedAt": "2026-12-02T21:10:13.190Z"
     },
     {
       "n": 22,

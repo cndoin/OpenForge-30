@@ -1,0 +1,38 @@
+feat(apps): 21-kanban-trello-lite
+
+A kanban board looks like drag-and-drop UI and is actually a positioning problem. Get
+it wrong and you produce the bug everybody has seen: drop a card and it vanishes
+between two others, or lands somewhere you did not put it, or two cards share a
+position and the order changes on every reload.
+
+The rule here: positions are CONTIGUOUS INTEGERS from 0 within each list, renumbered
+after every move, inside one transaction. That costs a few UPDATEs and buys the
+property that matters -- the order is unambiguous, deterministic, and cannot drift.
+Fractional positions with gaps avoid the renumbering but accumulate float error and
+need a rebalance eventually; for tens to hundreds of cards the renumbering is cheaper
+than the bug.
+
+The order of operations in /api/cards/move is the correctness:
+
+  1. detach  - set list_id to the destination, without touching position yet
+  2. renumber the SOURCE list, closing the hole the card left
+  3. renumber the DESTINATION list, placing the card at its new index
+
+Renumber the destination before detaching and the card is counted twice while the
+source keeps a gap. Detach and renumber the source in separate transactions and a
+failure in between leaves a hole, which makes the NEXT move compute a colliding
+position. When the move is within one list, step 2 is skipped because the destination
+renumber covers it and doing both would write two different positions for one card.
+
+The tests assert the INVARIANT rather than the gesture, including a ten-move sequence
+that would expose a collision, and out-of-range indices (999 and -5) being clamped
+rather than rejected -- dropping far below the last card is a normal gesture.
+
+Two things found by looking at the screenshot rather than the tests:
+
+  - the selected board was React state only, so a reload always returned to the first
+    board. Fixed by keeping it in the URL, which also makes a board linkable.
+  - every test created a board and nothing deleted it, so the sidebar accumulated
+    dozens of "Board-17962457..." entries -- permanent junk that the next run inherits
+    and that made the screenshot document the test run. purgeBoards() now runs before
+    each test.

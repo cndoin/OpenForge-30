@@ -1,0 +1,14 @@
+services:
+  21-kanban-trello-lite:
+    build: .
+    ports:
+      - "3021:3021"
+    volumes:
+      # the SQLite file lives on a volume so data survives 'docker compose down'
+      - 21-kanban-trello-lite-data:/data
+    environment:
+      - DATA_DIR=/data
+    restart: unless-stopped
+
+volumes:
+  21-kanban-trello-lite-data:
