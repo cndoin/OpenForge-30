@@ -1,0 +1,41 @@
+feat(apps): 22-wiki-outline-lite
+
+Three things a wiki has that a blog does not, and they are where the real bugs are.
+
+SLUGS. Two documents may share a title, titles carry characters a URL cannot, and
+renaming a page must not silently break every link to it. The slug is derived once and
+then left alone: a test renames a document and asserts the slug is unchanged, because
+the alternative is that a rename quietly turns every inbound [[link]] into a
+"create this page" prompt.
+
+The slug is unique per collection, not globally -- two wikis may legitimately both have
+an "overview" -- and a duplicate title inside one collection gets a numeric suffix
+rather than a constraint error, because "Notes" is a title people pick twice. A title
+with no Latin characters at all still produces a slug instead of an empty one.
+
+LINKS. [[wiki links]] become explicit edge rows, not a body scan at read time. "What
+links here" is asked constantly and a LIKE over every body is the wrong answer.
+Re-saving a page REPLACES its edges, so removing a link also removes the backlink --
+appending would leave a backlink to a page that no longer mentions it.
+
+Links inside fenced code blocks and inline code are skipped. A wiki page ABOUT wiki
+syntax has to be able to show the syntax without creating links, which is the one case
+that makes this more than a one-line regex.
+
+CYCLES. parent_id points at the same table, so nothing at the database level stops
+A -> B -> A. A tree renderer given a cycle does not throw -- it recurses until the
+stack dies, which reads as "the page hangs" and is far harder to diagnose than an
+error. The cycle is refused at write time by walking UP from the candidate parent,
+bounded by the number of rows so pre-existing corrupt data cannot make the check spin.
+Tests cover self-parenting, a two-step cycle and a four-step one.
+
+Deleting a parent promotes its children rather than deleting them: deleting a chapter
+must not silently delete its sections.
+
+Two defects found by looking at the screenshot, not by the tests:
+
+  - the sidebar showed two empty "Collection-1796..." rows left by the collection
+    tests. purge() removed documents but not collections -- the same class of mistake
+    as app 21's boards. The API had no DELETE for collections at all, so one was added.
+  - the preview-link test addressed the link by segment INDEX (preview-link-0), but
+    segment 0 was the text "Go to ". It now clicks the link by its visible text.

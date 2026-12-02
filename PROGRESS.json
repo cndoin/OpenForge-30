@@ -265,7 +265,12 @@
       "slug": "22-wiki-outline-lite",
       "title": "Outline Lite",
       "port": 3022,
-      "status": "pending"
+      "status": "done",
+      "tests": 29,
+      "buildOk": "true",
+      "screenshots": 2,
+      "summary": "Wiki with stable slugs that survive renames, [[wiki links]] turned into explicit edge rows and skipped inside code fences, and parent_id cycles refused at write time because a tree renderer given a cycle recurses until the stack dies.",
+      "updatedAt": "2026-12-02T21:15:26.720Z"
     },
     {
       "n": 23,

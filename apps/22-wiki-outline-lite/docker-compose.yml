@@ -1,0 +1,14 @@
+services:
+  22-wiki-outline-lite:
+    build: .
+    ports:
+      - "3022:3022"
+    volumes:
+      # the SQLite file lives on a volume so data survives 'docker compose down'
+      - 22-wiki-outline-lite-data:/data
+    environment:
+      - DATA_DIR=/data
+    restart: unless-stopped
+
+volumes:
+  22-wiki-outline-lite-data:
