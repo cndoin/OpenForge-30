@@ -25,7 +25,12 @@
       "slug": "02-linear-lite",
       "title": "Linear Lite",
       "port": 3002,
-      "status": "done"
+      "status": "done",
+      "tests": 10,
+      "buildOk": "true",
+      "screenshots": 2,
+      "summary": "Keyboard-friendly issue tracker: 5-state kanban with drag and drop, priority and assignee, threaded comments, priority filter, search over title/identifier/description.",
+      "updatedAt": "2026-12-02T19:17:38.454Z"
     },
     {
       "n": 3,
