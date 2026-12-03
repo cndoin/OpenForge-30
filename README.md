@@ -221,6 +221,12 @@ Every "done" in the table above is backed by a passing build, a passing browser
 suite, and a screenshot I looked at. If something in this repository does not work,
 that is a bug and I want it in the issue tracker — not smoothed over in a README.
 
+## Related project
+
+[**CortexDB**](https://github.com/cndoin/CortexDB) — a deterministic memory engine for AI
+coding agents: bi-temporal invalidation, a 0.74 ms CSR PageRank solver, and an MCP server
+eight tools wide. Same habit of measuring claims instead of asserting them.
+
 ## License
 
 MIT.
