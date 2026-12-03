@@ -1,0 +1,73 @@
+name: CI
+
+# TWO TIERS, DELIBERATELY.
+#
+# Rebuilding thirty Next.js apps takes roughly 45 minutes of runner time. A workflow that slow
+# on every push gets disabled within a week, and after that nothing is checked at all -- which
+# is worse than a workflow that only checks structure, because a disabled workflow still shows
+# a badge that looks fine.
+#
+#   per push / PR      the structural check; catches the failures that actually happen
+#   weekly + manual    the full 30-app rebuild
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  schedule:
+    # Monday 04:00 UTC. Catches dependency rot even when nobody is pushing.
+    - cron: "0 4 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  structure:
+    name: Structure
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      # PROGRESS.json, apps/ and each app's package.json must agree with each other. This is
+      # the check that makes "30/30 complete, 745 tests" a verifiable statement rather than a
+      # sentence someone wrote once.
+      - name: Manifest matches the apps directory
+        run: node scripts/verify-structure.mjs
+
+      # A helper script with a syntax error only surfaces when it is run, which for the
+      # less-used ones may be months later.
+      - name: Helper scripts parse
+        run: |
+          set -euo pipefail
+          for f in scripts/*.mjs; do
+            node --check "$f"
+          done
+          echo "all scripts parse"
+
+  full-build:
+    name: Rebuild all 30 apps
+    # See the note at the top: too slow for every push.
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      # This verifier rebuilt every app from the current tree. Until this session it began with
+      # a hardcoded absolute path, so it could only ever run on one machine.
+      - name: Rebuild every app and report the real state
+        run: node scripts/verify-all-builds.mjs
