@@ -5,9 +5,16 @@
 // scaffolding changes, gitignore edits and Node version drift.
 import { readdirSync, existsSync, readFileSync } from "node:fs";
 import { execSync } from "node:child_process";
-import { join } from "node:path";
+import { dirname, join, resolve as resolvePath } from "node:path";
 
-const root = "E:/github管理/OpenForge-30";
+// Derive the repository root from this file's own location.
+//
+// This used to be a hardcoded absolute path ("E:/github管理/OpenForge-30"), which meant the
+// verifier only ever ran on its author's machine. Anything that claims to check the build
+// has to work on the machine that is doing the checking.
+import { fileURLToPath } from "node:url";
+
+const root = resolvePath(dirname(fileURLToPath(import.meta.url)), "..");
 const appsDir = join(root, "apps");
 
 const apps = readdirSync(appsDir)
